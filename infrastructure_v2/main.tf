@@ -132,6 +132,8 @@ locals {
 
   lab_ssh_private_key_filename = "${path.module}/image-mode-lab-key.pem"
   ansible_ssh_private_key_file = abspath(local.lab_ssh_private_key_filename)
+  repo_url = ${var.repo_url}
+  branch = ${var.branch}
 
   lab_ssh_private_key_secret_name = "${var.secret_prefix}/aws/ssh_private_key"
 }
@@ -1010,8 +1012,8 @@ resource "terraform_data" "bootstrap_lab" {
       REPO_DIR="${abspath(path.module)}/image-mode-hackathon"
       INVENTORY_FILE="${abspath(path.module)}/inventory.ini"
 
-      REPO_URL="https://github.com/claudiol/image-mode-hackathon.git"
-      BRANCH="dev"
+      REPO_URL="${local.repo_url}"
+      BRANCH="${local.branch}"
 
       echo "Using inventory: $INVENTORY_FILE"
 

@@ -81,6 +81,15 @@
         - name: Refresh DNF cache
           ansible.builtin.dnf:
             update_cache: true
+  
+        - name: Downgrade openssl version to bypass AAP-82993
+          ansible.builtin.dnf:
+            name: "{{ item }}" 
+            state: present 
+            allow_downgrade: true
+          loop: 
+            - openssl-1:3.5.5-4.el9_8.x86_64
+            - openssl-libs-1:3.5.5-4.el9_8.x86_64
 
     - name: PHASE 2 | Hostname and cloud-init hardening
       block:

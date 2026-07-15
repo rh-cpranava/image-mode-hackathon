@@ -228,3 +228,8 @@ idm_users = [
   "stripura"
 ]
 
+############################################################
+# GIT Variables 
+############################################################
+git_repo = https://github.com/rh-cpranava/image-mode-hackathon/
+git_branch = feature/fix-openssl-version-for-aap
